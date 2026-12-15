@@ -4,6 +4,15 @@ import matplotlib.pyplot as plt
 from fpdf import FPDF
 from datetime import date
 from emailer import send_email
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+EMAIL_RECIPIENT = os.getenv("EMAIL_RECIPIENT")
+
+if not EMAIL_RECIPIENT:
+    raise ValueError("EMAIL_RECIPIENT is missing from environment configuration")
 
 SALES_FOLDER = pathlib.Path('sales')
 OUTPUT_FOLDER = pathlib.Path('output')
@@ -21,7 +30,7 @@ all_tables = pl.concat(tables)
 #print(all_tables)
 
 # To write a single excel file from mutiple excel files.
-#all_tables.write_excel('all_tables.xlsx')
+all_tables.write_excel('all_tables.xlsx')
 
 # Adding column Revenue in the dataframe
 all_tables = all_tables.with_columns(Revenue=pl.col('Units') * pl.col('Unit Price'))
@@ -110,5 +119,5 @@ The weekly sales report is attached.
 Thank you!
 """
 
-send_email(to='devesh.pachori@gmail.com', subject=title,
-           body=email_body, attachment=pdf_path)  
+send_email(to=EMAIL_RECIPIENT, subject=title,
+           body=email_body, attachment=pdf_path) 
