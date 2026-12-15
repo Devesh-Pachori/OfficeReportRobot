@@ -1,7 +1,7 @@
 [project]
 name = "officereportrobot"
 version = "0.1.0"
-description = "Add your description here"
+description = "Python automation for Excel sales analysis, PDF reporting and email delivery"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
